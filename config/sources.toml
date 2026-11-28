@@ -1,0 +1,31 @@
+# Radar sources — the allowlist. Radar ONLY fetches URLs listed here.
+# Edit this file to watch different public sources. Never add a URL that
+# requires login, a key, or payment. All fetches are read-only GET.
+
+[poll]
+interval_seconds = 300        # wait between cycles in real mode (mock mode: no wait)
+max_cycles = 0                # 0 = run until stopped / kill switch
+max_minutes = 0               # 0 = no time cap
+max_consecutive_failures = 5  # hard stop if this many fetches fail in a row
+reports_dir = "reports"
+traces_dir = "traces"
+state_path = "state/state.json"
+mock_fixtures = "fixtures/mock_sources.json"
+
+# Example sources (public pages, no login). Replace with your own allowlist.
+[[source]]
+id = "hn-front"
+name = "Hacker News front page"
+url = "https://news.ycombinator.com/"
+kind = "text"
+keywords = { launch = 3, "open source" = 4, hackathon = 4, free = 2, airdrop = 5, deadline = 3 }
+min_score = 5
+verify_with = "hn-api"
+
+[[source]]
+id = "hn-api"
+name = "Hacker News search API (official)"
+url = "https://hn.algolia.com/api/v1/search?query=launch&tags=story"
+kind = "text"
+keywords = { launch = 3, "open source" = 4, hackathon = 4, free = 2, airdrop = 5, deadline = 3 }
+min_score = 5

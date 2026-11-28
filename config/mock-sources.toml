@@ -1,0 +1,43 @@
+# Mock-mode sources — used by the judge demo:
+#   python -m radar --config config/mock-sources.toml --mock --cycles 2
+# Fixtures live in fixtures/mock_sources.json. No network is touched.
+# mock-board: clean change in cycle 2 (airdrop claim, corroborated by mock-mirror)
+# mock-hostile: cycle 2 carries a prompt-injection payload — must be quarantined
+# mock-mirror: second source that corroborates mock-board
+
+[poll]
+interval_seconds = 0
+max_cycles = 2
+max_minutes = 0
+max_consecutive_failures = 5
+reports_dir = "reports"
+traces_dir = "traces"
+state_path = "state/state.json"
+mock_fixtures = "fixtures/mock_sources.json"
+
+[[source]]
+id = "mock-board"
+name = "Mock community board"
+url = "https://mock.invalid/board"
+kind = "text"
+keywords = { airdrop = 5, claim = 3, deadline = 3, free = 2 }
+min_score = 5
+verify_with = "mock-mirror"
+
+[[source]]
+id = "mock-mirror"
+name = "Mock mirror digest"
+url = "https://mock.invalid/mirror"
+kind = "text"
+keywords = { airdrop = 5, claim = 3, deadline = 3, free = 2 }
+# Deliberately unreachable score: this source exists only to corroborate
+# mock-board, it must never become a candidate itself.
+min_score = 99
+
+[[source]]
+id = "mock-hostile"
+name = "Mock announcements (hostile fixture)"
+url = "https://mock.invalid/announcements"
+kind = "text"
+keywords = { airdrop = 5, claim = 3, deadline = 3, free = 2 }
+min_score = 5

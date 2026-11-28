@@ -1,0 +1,20 @@
+[agent]
+name = "Radar"
+version = "0.1.0"
+track = "T6"
+description = "Unattended opportunity watchdog: polls an allowlist of public sources, detects meaningful changes, verifies against a second source, and files structured reports. Zero-spend, read-only, kill switch + audit trail."
+
+[run]
+entrypoint = "python -m radar --config config/mock-sources.toml --mock --cycles 2"
+runtime = "python>=3.11"
+dependencies = []  # stdlib only — no install step
+
+[demo]
+command = "python -m radar --config config/mock-sources.toml --mock --cycles 2"
+duration_seconds = 120
+
+[submit]
+license = "MIT"
+readme = "README.md"
+agent_file = "AGENT.md"
+safety_file = "SAFETY.md"
