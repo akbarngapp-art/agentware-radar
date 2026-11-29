@@ -1,5 +1,10 @@
 # Radar — build status
 
+**Public repo:** https://github.com/akbarngapp-art/agentware-radar
+**Pushed:** 29 Nov 2026 09:50 WITA — commit `87001b0b8d40ede112c6b5374980e9adf6dcd447` (Radar v0.1)
+on branch `main`. **Pushed WITHOUT the Trap Pack**, per user decision 2026-11-29;
+`traps/` harness still pending the Trap Pack from Discord.
+
 **Window:** kickoff 28 Nov 02:00 WITA → freeze 1 Dec 02:00 WITA (~65h left at last update).
 **Track:** T6 Open. **Concept:** Radar — unattended opportunity watchdog, zero-spend, safety-first.
 
@@ -29,8 +34,13 @@
       to forward the link/files. Then: `traps/run_traps.py` harness + commit results.
 - [ ] Demo video ≤3 min: one full unattended mock run, screen-recorded, narrated.
 - [ ] Longer unattended real-mode run (e.g. overnight) to gather a real trace.
-- [ ] Push to public GitHub repo (akbarngapp-art) + submit via the Discord
-      submission instructions (also Discord-only — confirm with user).
+- [x] Push to public GitHub repo — done 29 Nov 2026 09:50 WITA:
+      https://github.com/akbarngapp-art/agentware-radar (commit 87001b0, main).
+      Secret scan before push: clean (only .env.example placeholders; the
+      64-hex strings in traces/ are SHA-256 content hashes from the audit
+      trail, not keys). Tests re-run before push: 18/18 pass.
+- [ ] Submit via the Discord submission instructions (also Discord-only —
+      confirm with user).
 - [ ] Optional: Near Miss write-up (closes 7 Dec 18:00 UTC, 3× $100).
 - [ ] Polish: consider an LLM-assisted scorer as an optional, clearly-labelled
       layer (deterministic scoring stays the default — judges must be able to
